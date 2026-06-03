@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attrition Risk Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="mystyle.css" />
+  <script src="script.js"></script>
+
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="header-tag">HR Analytics Tool</div>
+    <h1>Attrition Risk Calculator</h1>
+    <p>Input employee data below to assess flight risk. Use this to prioritise retention conversations before it's too late.</p>
+  </header>
+
+  <div class="card">
+    <div class="card-title">Employee Profile</div>
+    <div class="fields">
+
+      <!-- FIELD 1: Tenure -->
+      <div class="field">
+        <label for="tenure">Years of tenure</label>
+        <span class="field-hint">How long has the employee been with the company?</span>
+        <input type="number" id="tenure" min="0" max="100" placeholder="e.g. 2" />
+      </div>
+
+      <!-- FIELD 2: Engagement score — uses a slider -->
+      <div class="field">
+        <label for="engagement">Engagement score (last survey)</label>
+        <span class="field-hint">Drag to the score out of 10 from your most recent engagement survey.</span>
+        <div class="slider-wrapper">
+          <input type="range" id="engagement" min="1" max="10" value="5"
+            oninput="document.getElementById('engagementVal').textContent = this.value" />
+          <div class="slider-labels">
+            <span>1 — Very disengaged</span>
+            <span class="slider-value" id="engagementVal">5</span>
+            <span>10 — Highly engaged</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIELD 3: Absences -->
+      <div class="field">
+        <label for="absences">Unplanned absences (last 6 months)</label>
+        <span class="field-hint">Number of times the employee was absent without prior notice.</span>
+        <input type="number" id="absences" min="0" max="180" placeholder="e.g. 3" />
+      </div>
+
+      <!-- FIELD 4: Performance rating -->
+      <div class="field">
+        <label for="performance">Last performance rating</label>
+        <select id="performance">
+          <option value="" disabled selected>Select a rating</option>
+          <option value="exceeds">Exceeds Expectations</option>
+          <option value="meets">Meets Expectations</option>
+          <option value="needs">Needs Improvement</option>
+        </select>
+      </div>
+
+      <!-- FIELD 5: Promotion -->
+      <div class="field">
+        <label for="promotion">Promoted in the last 2 years?</label>
+        <select id="promotion">
+          <option value="" disabled selected>Select one</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+      <!-- FIELD 6: Manager relationship -->
+      <div class="field">
+        <label for="manager">Manager relationship quality</label>
+        <span class="field-hint">Based on skip-level feedback or your observation.</span>
+        <select id="manager">
+          <option value="" disabled selected>Select one</option>
+          <option value="strong">Strong</option>
+          <option value="neutral">Neutral</option>
+          <option value="poor">Poor</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="btn" onclick="calculate()">Calculate Risk →</button>
+
+  <!-- Result panel — hidden until calculate() runs -->
+  <div class="result" id="result">
+    <div class="result-header">
+      <div class="result-icon" id="resultIcon"></div>
+      <div>
+        <div class="result-label">Attrition Risk Level</div>
+        <div class="result-level" id="resultLevel"></div>
+      </div>
+    </div>
+    <div class="score-bar-wrapper">
+      <div class="score-bar-label">
+        <span>Risk Score</span>
+        <span id="scoreText"></span>
+      </div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" id="scoreFill"></div>
+      </div>
+    </div>
+    <div class="factors-title">Contributing Factors</div>
+    <ul class="factors-list" id="factorsList"></ul>
+    <div class="action-box">
+      <strong>Recommended Action</strong>
+      <span id="actionText"></span>
+    </div>
+  </div>
+
+  <p class="footnote">This tool uses a weighted scoring model for illustrative purposes.<br>Always combine data insights with direct manager judgement.</p>
+
+</div>
+</body>
+</html>
